@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f3e7">
 <title>縁結びばあちゃんの役回りカード</title>
 <meta name="description" content="8枚の札から今の自分に近い2枚をえらぶだけ。20秒で、ばあちゃんがあんたの役回りを1枚のカードにします。">
 <meta property="og:type" content="website">
@@ -88,6 +89,21 @@ h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(26px, 
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .note { margin: 0; color: #7f88b4; font-size: 12px; text-align: center; }
 h1{word-break:auto-phrase;text-wrap:balance}
+/* 明るい地（生成り）。札とカードだけ夜の藍のまま残して目立たせる。 */
+:root { color-scheme: light; --ground: #f8f3e7; --soft: #5f6388; }
+body { background: var(--ground); background-image: none; color: var(--ink); }
+.say { background: #fff; box-shadow: 0 6px 22px rgba(60,50,20,.14); }
+.say::before { border-bottom-color: #fff; }
+.tile:focus-visible, .btn:focus-visible, a:focus-visible { outline-color: var(--ink); }
+.tile small { color: #c3c9e6; }
+.bar { background: linear-gradient(rgba(248,243,231,0), var(--ground) 34%); }
+.btn { box-shadow: 0 6px 18px rgba(170,50,40,.28); }
+.btn[disabled] { background: #ddd6c4; color: #8c8774; }
+.btn.quiet { color: var(--ink); border-color: #bdb59e; background: #fff; box-shadow: none; }
+.status, .hint { color: var(--soft); }
+.note { color: #6f7393; }
+.share { background: #fff; border: 1px solid #e2dac6; }
+#cardimg, #pairimg { box-shadow: 0 14px 36px rgba(30,30,70,.3); }
 </style>
 </head>
 <body>
