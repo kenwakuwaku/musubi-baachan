@@ -348,6 +348,15 @@ function wrap(ctx, text, maxW) {
   const total = ctx.measureText(text).width;
   if (total <= maxW) return [text];
   const n = Math.ceil(total / maxW), limit = Math.min(maxW, (total / n) * 1.18);
+  if (n === 2) { // 2行なら、句読点の切れ目のうち左右が一番そろう所で折る
+    let best = null; const cs = [...text];
+    for (let i = 0; i < cs.length - 1; i++) if (/[。、」]/.test(cs[i])) {
+      const l = cs.slice(0, i + 1).join(''), r = cs.slice(i + 1).join('');
+      const wl = ctx.measureText(l).width, wr = ctx.measureText(r).width;
+      if (wl <= maxW && wr <= maxW && (!best || Math.abs(wl - wr) < best.d)) best = { d: Math.abs(wl - wr), v: [l, r] };
+    }
+    if (best) return best.v;
+  }
   const out = []; let line = '';
   for (const ch of text) {
     const w = ctx.measureText(line + ch).width, stop = /[。、」]/.test(ch);
